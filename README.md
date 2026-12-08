@@ -1,5 +1,7 @@
 # FDI and Changing Dimensions of Ownership
 
+[![Tests](https://github.com/harsh-github007/FDI-and-Changing-Dimensions-of-Ownership/actions/workflows/tests.yml/badge.svg)](https://github.com/harsh-github007/FDI-and-Changing-Dimensions-of-Ownership/actions/workflows/tests.yml)
+
 How foreign direct investment into India, and the rules on how much of an Indian business foreigners may own, have changed since 2000, with a survey of how employees of multinational companies see FDI's effects.
 
 **Dashboard:** https://harsh-github007.github.io/FDI-and-Changing-Dimensions-of-Ownership/
@@ -8,7 +10,7 @@ How foreign direct investment into India, and the rules on how much of an Indian
 
 ![India investment research dashboard](assets/screenshot.png)
 
-An editorial navy-and-ivory interface guides readers from capital flows to investment destinations and ownership limits. Period controls compare cumulative and recent inflows; sector search and grouping help readers navigate the ownership table. Charts adapt to mobile screens, and section navigation respects reduced-motion preferences.
+**Method:** DPIIT and RBI flow data from 2000-01 to 2025-26, a sector-by-sector record of ownership limits since 1991, and a 100-respondent Likert survey analysed with 95% confidence intervals and sign tests adjusted for 14 comparisons.
 
 ## Key findings
 
