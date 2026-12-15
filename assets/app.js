@@ -1,3 +1,4 @@
+import { mountStudy } from './sensitivity.js';
 import { loadAll, summary, likert } from './data.js';
 
 const $ = id => document.getElementById(id);
@@ -13,12 +14,12 @@ const baseOpts = () => ({ responsive: true, maintainAspectRatio: false, animatio
 
 function kpis(d) {
   const s = summary(d);
-  $('kYearLabel').textContent = `Total FDI inflow, ${s.year}`;
+  $('kYearLabel').textContent = `Archived gross, ${s.year}`;
   $('kTotal').textContent = bn(s.total);
   $('kGrowth').textContent = `${s.growth >= 0 ? 'up' : 'down'} ${pct(Math.abs(s.growth))} on the year${s.record ? ', a record' : ''}`;
   $('kEquity').textContent = bn(s.equity);
-  $('kNet').textContent = bn(s.net);
-  $('kNetNote').textContent = `${pct(s.netShare)} of gross inflows stayed`;
+  $('kNet').textContent = '$'+(d.revisions.at(-1).net_usd_mn/1000).toFixed(3)+' bn';
+  $('kNetNote').textContent = 'November 2026 RBI release';
   $('kCum').textContent = `$${s.cumulative.toFixed(2)} trillion`;
 }
 
@@ -29,7 +30,7 @@ function years(d) {
   if (!hasCharts()) return;
   new Chart($('yearChart'), { type: 'bar', data: { labels: ys.map(y => y.fiscal_year.replace(/^20/, '')), datasets: [
     { label: 'Equity', data: ys.map(y => y.equity_inflow_usd_mn / 1000), backgroundColor: css('--blue'), borderRadius: 3, stack: 's' },
-    { label: 'Reinvested earnings and other capital', data: ys.map(y => (y.total_fdi_inflow_usd_mn - y.equity_inflow_usd_mn) / 1000), backgroundColor: css('--aqua'), borderRadius: 3, stack: 's' },
+    { label: 'Other components of gross FDI', data: ys.map(y => (y.total_fdi_inflow_usd_mn - y.equity_inflow_usd_mn) / 1000), backgroundColor: css('--aqua'), borderRadius: 3, stack: 's' },
   ] }, options: { ...baseOpts(), interaction: { mode: 'index', intersect: false },
     scales: { x: { stacked: true, grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true } }, y: { stacked: true, title: { display: true, text: 'US$ billion' } } },
     plugins: { tooltip: { callbacks: { title: i => `FY ${ys[i[0].dataIndex].fiscal_year}`, label: c => `${c.dataset.label}: ${bn(c.raw)}`,
@@ -38,8 +39,8 @@ function years(d) {
 
 function net(d) {
   const n = d.net, last = n.at(-1), first = n[0];
-  $('netResult').innerHTML = `In ${last.fiscal_year}, of <b>${bn(last.gross_inflow_usd_bn)}</b> that came in, foreign investors took <b>${bn(last.repatriation_usd_bn)}</b> back out and Indian companies invested <b>${bn(last.outward_fdi_usd_bn)}</b> abroad, leaving net FDI of <b>${bn(last.net_fdi_usd_bn)}</b>. ` +
-    `In ${first.fiscal_year}, net FDI was ${bn(first.net_fdi_usd_bn)}. Much of what leaves is foreign owners selling Indian stakes at a profit, which the RBI calls a sign of a mature market.`;
+  $('netResult').innerHTML = `In ${last.fiscal_year}, of <b>${bn(last.gross_inflow_usd_bn)}</b> that came in, foreign investors took <b>${bn(last.repatriation_usd_bn)}</b> back out and Indian companies invested <b>${bn(last.outward_fdi_usd_bn)}</b> abroad in the archived data. ` +
+    `These components imply $7.9 bn. The recorded net figure of ${bn(last.net_fdi_usd_bn)} comes from a different release. Use Revisions above for matched figures.`;
   if (!hasCharts()) return;
   const lab = n.map(r => r.fiscal_year);
   new Chart($('netChart'), { type: 'bar', data: { labels: lab, datasets: [
@@ -81,7 +82,7 @@ function caps(d) {
       rows.map(c => `<tr><td data-l="Sector">${esc(c.sector)}</td><td data-l="Allowed"><span class="cap${c.cap_pct === 0 ? ' none' : ''}"><b>${c.cap_pct === 0 ? 'None' : c.cap_pct + '%'}</b><i style="--w:${c.cap_pct}%"></i></span></td>` +
         `<td data-l="Route">${esc(c.route)}</td><td class="wrap-cell" data-l="Note">${esc(c.note)}</td></tr>`).join('') + '</tbody>';
     const full = d.caps.filter(c => c.cap_pct === 100 && c.route === 'Automatic').length;
-    $('capCount').textContent = rows.length ? `Showing ${rows.length} of ${d.caps.length} sectors. ${full} of them allow 100% foreign ownership with no approval.` : 'No sector matches.';
+    $('capCount').textContent = rows.length ? `Showing ${rows.length} of ${d.caps.length} sectors. ${full} of all ${d.caps.length} entries list a 100% cap and automatic route. Conditions apply.` : 'No sector matches.';
   };
   $('capSearch').addEventListener('input', draw);
   $('capGroup').addEventListener('change', draw);
@@ -117,6 +118,7 @@ async function main() {
   let d;
   try { d = await loadAll('.'); }
   catch (e) { $('loadError').hidden = false; $('loadError').textContent = `The data could not be loaded (${e.message}). Open the page through a web server, not as a file.`; return; }
+  mountStudy(d);
   kpis(d); years(d); net(d);
   ranking($('ctyChart'), d.countries, 'country', $('ctyHead').parentElement);
   ranking($('secChart'), d.sectors, 'sector', $('secHead').parentElement);
