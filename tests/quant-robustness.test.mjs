@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseCSV } from '../assets/data.js';
 import { growth, concentration, bridge } from '../assets/robustness.js';
 
 const near = (a, b) => assert.ok(Math.abs(a-b) < 1e-9, `${a} vs ${b}`);
@@ -19,6 +21,41 @@ test('growth compounds over elapsed years and volatility uses sample divisor', (
   near(growth(panel([10, 12, 14.4])).cagr, 20);
   assert.equal(growth(data, 1, 2).volatility, null);
   near(growth(data, 0, 2, 'equity').volatility, 0);
+});
+
+test('every published interval agrees with annual compounding and pairwise dispersion', () => {
+  const file = new URL('../data/fdi_inflows_by_year.csv', import.meta.url);
+  const years = parseCSV(readFileSync(file, 'utf8'));
+  for (const [key, field] of [['total', 'total_fdi_inflow_usd_mn'], ['equity', 'equity_inflow_usd_mn']]) {
+    const intervals = [];
+    for (let a = 0; a < years.length - 1; a++) {
+      let factor = 1;
+      for (let b = a + 1; b < years.length; b++) {
+        factor *= years[b][field] / years[b - 1][field];
+        intervals.push({a, b, compounded: 100 * (factor ** (1 / (b - a)) - 1)});
+      }
+    }
+    for (const {a, b, compounded} of intervals) {
+      const g = growth({years}, a, b, key);
+      near(g.cagr, compounded);
+      const neighbors = intervals.filter(w => Math.max(Math.abs(w.a - a), Math.abs(w.b - b)) <= 1);
+      assert.equal(g.windows.length, neighbors.length);
+      near(g.low, Math.min(...neighbors.map(w => w.compounded)));
+      near(g.high, Math.max(...neighbors.map(w => w.compounded)));
+
+      // The sum of squared pair differences is n times the centered sum of squares.
+      const levels = years.slice(a, b + 1).map(y => y[field]);
+      const rates = levels.slice(1).map((x, i) => 100 * (x - levels[i]) / levels[i]);
+      const n = rates.length;
+      let squares = 0;
+      for (let i = 0; i < n; i++) {
+        near(g.changes[i].change, rates[i]);
+        for (let j = 0; j < i; j++) squares += (rates[i] - rates[j]) ** 2;
+      }
+      if (n === 1) assert.equal(g.volatility, null);
+      else near(g.volatility, Math.sqrt(squares / (n * (n - 1))));
+    }
+  }
 });
 
 test('candidate windows stay in range and omit zero-length windows', () => {
