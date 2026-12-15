@@ -28,7 +28,7 @@ export function parseCSV(text) {
 }
 
 export async function loadAll(base = '.') {
-  const files = { years: 'data/fdi_inflows_by_year.csv', net: 'data/net_fdi.csv', countries: 'data/top_countries.csv',
+  const files = { revisions: 'data/fdi_revisions.csv', years: 'data/fdi_inflows_by_year.csv', net: 'data/net_fdi.csv', countries: 'data/top_countries.csv',
     sectors: 'data/top_sectors.csv', caps: 'data/sector_caps.csv', timeline: 'data/policy_timeline.csv', survey: 'survey/survey_counts.csv' };
   const entries = await Promise.all(Object.entries(files).map(async ([k, f]) => {
     const r = await fetch(`${base}/${f}`);

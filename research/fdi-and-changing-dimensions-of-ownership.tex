@@ -1,4 +1,4 @@
-\documentclass[sn-basic]{sn-jnl}
+\documentclass[pdflatex,sn-basic]{sn-jnl}
 
 \usepackage{graphicx}
 \usepackage{manyfoot}
@@ -18,14 +18,10 @@
 
 \title[FDI and Changing Dimensions of Ownership]{FDI and Changing Dimensions of Ownership: Evidence from India, 2000--2026}
 
-\author*[1]{\fnm{Harsh} \sur{Raj}}\email{applications.harsh@gmail.com}
-
-\affil*[1]{\orgdiv{Department of Finance and Risk Engineering}, \orgname{New York University Tandon School of Engineering}, \orgaddress{\city{Brooklyn}, \state{NY}, \country{USA}}}
-
 \abstract{\textbf{Purpose:} Foreign direct investment (FDI) changes who owns and controls a country's businesses, and its rules are written as limits on ownership. This study examines how FDI into India and the rules on foreign ownership changed between 2000 and 2026, and how employees of multinational companies perceive FDI's effects.
 \textbf{Methods:} The study combines official data on gross and net FDI, source countries and sectors from April 2000 to March 2026; a review of sectoral ownership limits and their changes since 1991; and a survey of 100 employees of multinational companies in India, analysed with Wilson intervals, sign tests with Holm adjustment and Fr\'echet bounds on joint agreement.
-\textbf{Results:} Gross FDI inflows reached a record \USD 94.8 billion in 2025-26, but repatriation by foreign investors (\USD 53.6 billion) and outward investment by Indian firms (\USD 33.3 billion) left net FDI of \USD 7.7 billion, after it fell to \USD 1.0 billion in 2024-25. Ownership limits rose almost without exception, with insurance moving from 26\% to 100\%, while a 2020 rule made approval depend on the investor's country of origin. About two-thirds of survey respondents agreed with each benefit of FDI and about two-thirds with each concern; at least 46\% agreed both that FDI makes domestic industry more competitive and that it displaces local businesses.
-\textbf{Conclusion:} Gross inflows overstate the change in foreign ownership. Ownership now turns over faster, moves back to domestic investors through stock-market sales, and is regulated by who the investor is as well as how much they own.}
+\textbf{Results.} In the November 2026 RBI release, gross FDI reached \USD 97.770 billion for 2025--26 and published net FDI was \USD 7.488 billion. Revisions materially change the figures available for the same year. Respondents expressed support for both benefits and concerns. At least 46\% agreed both that FDI makes domestic industry more competitive and that it displaces local businesses.
+\textbf{Conclusion.} Net flows, changes in investment stocks and corporate control measure different outcomes. The data do not identify the effect of ownership rules on investment or employment.}
 
 \keywords{Foreign direct investment, Ownership structure, Net FDI, Repatriation, Sectoral caps, Press Note 3, India}
 
@@ -79,7 +75,7 @@ where $A_i$ is the event of agreeing with statement $i$.
 
 \subsection{Inflows since 2000}
 
-FDI into India has grown in four phases (Figure~\ref{fig:inflows}): total inflows below \USD 10 billion a year until 2005-06; a jump to \USD 41.9 billion by 2008-09, following the opening of construction, telecom and retail; a plateau of \USD 34--47 billion until 2013-14; and steady growth from 2014-15 to \USD 84.8 billion in 2021-22, a dip to about \USD 71 billion in 2022-24 as global interest rates rose, and a record \USD 94.8 billion in 2025-26, 18\% more than the year before and 23 times the 2000-01 level \citep{dpiit2025,indiatribune2026}. In 2025-26, 62\% of inflows were new equity (\USD 58.9 billion) and 38\% reinvested earnings and other capital: money foreign-owned companies earned in India and kept there, which raises foreign ownership without new foreign money arriving.
+Figure~\ref{fig:inflows} preserves the original 26-year series for replication. Its last observation of \USD 94.84 billion corresponds to the August gross estimate to two decimals. The compound annual growth rate of the series is 13.47\% over 25 intervals. Moving the start and end dates by up to one observation within this sample gives 11.85--13.47\%. This range describes sensitivity to endpoints. It does not measure sampling uncertainty.
 
 \begin{figure}[t]
 \centering
@@ -97,7 +93,7 @@ Since 2000, services (16.3\%) and computer software and hardware (15.5\%) have r
 
 Table~\ref{tab:timeline} traces the main changes. Three patterns stand out. First, the direction has been almost entirely one way: the only new sectoral cap in the period was on digital news media, set at 26\% in 2019, and insurance shows the typical path of a low initial cap raised step by step (26\% in 2000, 49\% in 2015, 74\% in 2021 and 100\% in 2025 \citep{pib2025insurance}). Second, caps have become tiered, with foreign ownership automatic up to one threshold and subject to approval above it, as in defence (74\% and 100\%), private banks (49\% and 74\%) and launch vehicles (49\% and 100\%). Third, a few sectors remain protected: news media (26\% for print and digital, 49\% for television) and multi-brand retail (51\%, with approval).
 
-The most important change since 2020 is a new dimension of ownership. Press Note 3 of April 2020 made the investor's country of origin, not the sector, the basis for approval: any investment from a country sharing a land border with India, in practice mainly China, needs government approval, and the rule applies to the beneficial owner rather than the immediate investor. In March 2026 the government kept the screening but set a 60-day deadline for decisions \citep{air2026pn3}.
+Press Note 3 introduced origin-based screening in 2020. The Cabinet decision of 10 March 2026 specifies a 60-day process only for certain manufacturing proposals with qualifying resident Indian majority ownership and control \citep{air2026pn3}. Under S.O. 2174(E), effective 2 May 2026, eligible non-controlling beneficial ownership from a country sharing a land border of up to 10\% at the investor level can fall under the applicable automatic route. Reporting requirements, sector limits and other conditions still apply. See \url{https://egazette.gov.in/WriteReadData/2026/272196.pdf}.
 
 \begin{table}[t]
 \caption{Main changes in India's limits on foreign ownership, 1991--2026}\label{tab:timeline}
@@ -120,7 +116,7 @@ Year & Sector & Change \\
 2021 & Insurance, telecom & Insurance 49\% to 74\%; telecom 100\% automatic \\
 2024 & Space & Satellites 74\% automatic; launch vehicles 49\% automatic; components 100\% automatic \\
 2025 & Insurance & 74\% to 100\% (Act passed 17 December 2025) \\
-2026 & Land-border countries & 60-day deadline for approval decisions (10 March 2026) \\
+2026 & Land-border countries & Limited manufacturing review timetable and amended beneficial ownership test \\
 \botrule
 \end{tabular}
 \footnotetext{Sources: \citet{dpiit2020}, \citet{pib2025insurance}, \citet{air2026pn3}, \citet{beacon2026}.}
@@ -128,10 +124,10 @@ Year & Sector & Change \\
 
 \subsection{Gross versus net FDI}
 
-Between 2022-23 and 2025-26, gross inflows rose by a third, but repatriation by foreign investors rose 83\% and outward investment by Indian companies more than doubled (Table~\ref{tab:net}, Figure~\ref{fig:net}). Foreign investors took out 41\% of what came in during 2022-23 and 57\% in 2025-26. Net FDI fell from \USD 28.0 billion to \USD 1.0 billion in 2024-25, the lowest in at least two decades, before recovering to \USD 7.7 billion. Much of the repatriation reflects foreign owners selling stakes built up in earlier years: private equity funds exiting through sales to strategic buyers, and foreign parents selling part of their Indian subsidiaries on the stock market. When a parent sells shares to Indian investors, ownership moves from foreign to domestic hands while the company continues to operate in India; the RBI has described this as the sign of a mature market that investors can enter and leave easily \citep{bs2025net}. The rise in outward investment is consistent with the later stages of Dunning's investment development path. Gross FDI therefore overstates the change in foreign ownership.
+The archived inputs in Table~\ref{tab:net} and Figure~\ref{fig:net} mix releases. In 2025--26 the displayed components imply \USD 7.9 billion, versus the recorded \USD 7.7 billion. The gross figure matches the August bulletin after rounding, while the other three match May. To isolate this discrepancy, take all inputs from the same annual column of RBI Bulletin Table 35. The published net changes from \USD 6.947 billion in August to \USD 7.488 billion in November for the same fiscal year. This change is a revision. In millions, November gross less repatriation and net outward investment gives $97,770-54,077-36,204=7,489$. The one-million residual is consistent with rounding. See the \href{https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24416}{August} and \href{https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24629}{November} bulletins.
 
 \begin{table}[h]
-\caption{Gross FDI, money going out and net FDI (\USD billion)}\label{tab:net}
+\caption{Archived series across releases. Gross FDI, money going out and net FDI (\USD billion)}\label{tab:net}
 \footnotesize
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -149,8 +145,15 @@ Net FDI & 28.0 & 10.1 & 1.0 & 7.7 \\
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{net.png}
-\caption{Gross FDI, repatriation, outward FDI and net FDI, 2022-23 to 2025-26}\label{fig:net}
+\caption{Archived series across releases. Gross FDI, repatriation, outward FDI and net FDI, 2022-23 to 2025-26}\label{fig:net}
 \end{figure}
+
+\subsection{Concentration with incomplete ranks}
+Let $s_i$ denote cumulative percentage shares through June 2025. The ten reported shares contribute $H_0=\sum_{i=1}^{10}s_i^2$ to the concentration index. Let $R$ be the remaining share and $c$ the tenth share. Conditional on the displayed shares being exact and all omitted shares being at most $c$, the index satisfies
+\[
+ H_0\le H\le H_0+\lfloor R/c\rfloor c^2+(R-c\lfloor R/c\rfloor)^2.
+\]
+Transferring mass from a smaller share to a larger one until the larger reaches the cap or the smaller reaches zero increases the sum of squares. Iteration yields the upper endpoint. Without a known number of omitted categories, the lower endpoint is an infimum. The conditional ranges are 1,410.07--1,437.59 for recorded countries and 673.68--773.47 for sectors. The units of classification differ. Country labels describe immediate routes and do not establish the residence of ultimate owners.
 
 \subsection{Survey findings}
 
@@ -194,13 +197,13 @@ Q12 & Makes the economy more resilient & 59\% & 49--68\% & 30\% & 3.34 \\
 
 The results show three ways in which the dimensions of ownership have changed that headline inflows do not reveal. Ownership now turns over: more than half of gross inflows in 2025-26 was offset by repatriation. Foreign owners sell to Indian investors through the stock market, moving ownership back to domestic hands without closing any business. And who the owner is now matters as much as how much they own. The survey reflects this complexity: respondents recognised competition, technology and partnership as benefits while also agreeing that FDI displaces local firms and concentrates control.
 
-For policymakers, the findings suggest tracking net FDI and ownership rather than gross inflows alone, by publishing repatriation and outward investment by sector and country with the quarterly inflow data; keeping liberalisation predictable, as the stepwise opening of insurance has been; applying origin-based screening quickly and transparently, keeping to the 60-day deadline and publishing approval and rejection counts; improving disclosure of ultimate owners, since nearly half of FDI is routed through Mauritius and Singapore; and reviewing the remaining protected sectors on explicit criteria. For businesses, tiered limits make joint ventures and minority stakes the practical route into defence, banking, space and media, and for Indian firms partnerships with foreign investors are the main channel for technology and market access, with control a matter of how the partnership is structured.
+A comparison of policy dates requires a clear distinction between enactment and implementation. For example, the general insurance company ceiling of 100\% took effect in May 2026 subject to regulatory conditions. The separate LIC ceiling remains 20\%. See S.O. 2186(E), \url{https://egazette.gov.in/WriteReadData/2026/272206.pdf}. The simplifying sector table cannot determine the approval route for an individual transaction.
 
 The study has limitations. The survey is small, drawn by convenience and limited to employees of multinationals, who may view FDI more favourably than others. Every statement was worded so that agreeing meant holding the stated view, and agreement ranged only from 59\% to 75\%, so part of the pattern may reflect acquiescence; because only answer counts were retained, genuine ambivalence cannot be separated from acquiescence. Country and sector data for 2025-26 come from reports of DPIIT data and may be revised, net FDI figures are revised between releases, and the ownership limits are summarised: many sectors carry further conditions. Future research should collect respondent-level data with reverse-worded statements and a sample including domestic firms, study the effect of foreign-parent share sales on the governance and performance of Indian subsidiaries, and measure how much of India's FDI is ultimately owned by residents of third countries or of India itself.
 
 \section{Conclusion}\label{sec:conclusion}
 
-In the quarter-century since 2000, FDI into India has grown from \USD 4 billion a year to a record \USD 94.8 billion, and the rules on foreign ownership have opened sector by sector, almost always in one direction. Yet gross inflows overstate the change in foreign ownership: repatriation and outward investment have risen faster, net FDI has fallen to a fraction of gross inflows, and since 2020 the investor's origin has become a dimension of ownership in its own right. FDI is therefore not simply a matter of attracting more foreign capital. It changes who owns the economy, and that change needs to be measured and managed.
+Gross FDI rose over the observation period. In the November 2026 release, net FDI was about 7.7\% of gross inflows in 2025--26. Outward investment by Indian firms enters this ratio. Consequently it cannot measure the proportion of foreign-owned assets retained in India. A study of control would require ownership stocks and linked transactions. The survey establishes variation in reported perceptions only.
 
 \backmatter
 
@@ -215,7 +218,7 @@ The author thanks the employees who took part in the survey.
 \item \textbf{Ethics approval and consent to participate:} Participation in the survey was voluntary, and only aggregate answer counts were retained; no personal identifying information is reported.
 \item \textbf{Data availability:} All data used in this study, including the survey answer counts, are available at \url{https://github.com/harsh-github007/FDI-and-Changing-Dimensions-of-Ownership}.
 \item \textbf{Code availability:} The survey analysis and figure scripts are available in the same repository, and the data can be explored at \url{https://harsh-github007.github.io/FDI-and-Changing-Dimensions-of-Ownership/}.
-\item \textbf{Author contributions:} Harsh Raj designed the study, collected and analysed the data and wrote the manuscript.
+\item \textbf{Author contributions:} The author designed the study, collected and analysed the data and wrote the manuscript.
 \end{itemize}
 
 \begin{appendices}

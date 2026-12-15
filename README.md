@@ -2,73 +2,95 @@
 
 [![Tests](https://github.com/harsh-github007/FDI-and-Changing-Dimensions-of-Ownership/actions/workflows/tests.yml/badge.svg)](https://github.com/harsh-github007/FDI-and-Changing-Dimensions-of-Ownership/actions/workflows/tests.yml)
 
-How foreign direct investment into India, and the rules on how much of an Indian business foreigners may own, have changed since 2000, with a survey of how employees of multinational companies see FDI's effects.
+**How much foreign direct investment (FDI) did India receive in 2025–26?** In November 2026, the Reserve Bank of India (RBI) reported net FDI of USD 7,488 million. This was **USD 541 million more** than its August estimate for the same fiscal year.
 
-**Dashboard:** https://harsh-github007.github.io/FDI-and-Changing-Dimensions-of-Ownership/
-**Research paper:** [FDI and Changing Dimensions of Ownership: Evidence from India, 2000–2026](research/fdi-and-changing-dimensions-of-ownership.pdf), written in the Springer Nature journal article format ([LaTeX source](research/fdi-and-changing-dimensions-of-ownership.tex))
+[Dashboard](https://harsh-github007.github.io/FDI-and-Changing-Dimensions-of-Ownership/) · [Springer paper](research/fdi-and-changing-dimensions-of-ownership.pdf) · [LaTeX source](research/fdi-and-changing-dimensions-of-ownership.tex) · [Source checks](research/source-audit.md) · [Methods](research/mathematics.md)
 
+![Indian FDI flows and ownership limits](assets/screenshot.png)
 
-![India investment research dashboard](assets/screenshot.png)
+## Check the effect of a revision
 
-**Method:** DPIIT and RBI flow data from 2000-01 to 2025-26, a sector-by-sector record of ownership limits since 1991, and a 100-respondent Likert survey analysed with 95% confidence intervals and sign tests adjusted for 14 comparisons.
+Select **Revisions** in the dashboard. Use [figures from the same bulletin](data/fdi_revisions.csv) for each calculation. All amounts in this table are in USD millions.
 
-## Key findings
+| RBI bulletin | Gross inflows | Repatriation | Outward FDI | Calculated net | Published net |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [August 2026](https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24416) | 94,836 | 54,044 | 33,844 | 6,948 | 6,947 |
+| [November 2026](https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24629) | 97,770 | 54,077 | 36,204 | 7,489 | 7,488 |
 
-- **Record inflows.** Total FDI inflows reached US$94.8 billion in 2025-26, up 18% on the year and 23 times the 2000-01 level.
-- **Most of it flows back out.** Foreign investors repatriated US$53.6 billion in 2025-26 and Indian companies invested US$33.3 billion abroad, leaving net FDI of US$7.7 billion. Net FDI fell from US$28.0 billion in 2022-23 to US$1.0 billion in 2024-25, as foreign owners sold stakes, some through listings such as Hyundai Motor India's and LG Electronics India's.
-- **Half comes through two countries.** Mauritius and Singapore supplied 48% of equity inflows from 2000 to 2025, mostly as routes for funds based elsewhere. Investment from the United States doubled in 2025-26.
-- **Ownership limits have moved almost only one way.** Insurance went from 26% foreign ownership (2000) to 49%, 74% and 100% (2025); defence, telecom, retail and space followed. News media and multi-brand retail remain the main exceptions.
-- **The new limit is on who, not how much.** Since April 2020, any investment from a country sharing a land border with India needs approval; since March 2026, decisions are due within 60 days.
-- **Employees of multinationals see both sides.** In a survey of 100, about two-thirds agreed with each of FDI's benefits and about two-thirds with each of its costs. At least 46% agreed both that FDI makes domestic industry more competitive and that it displaces local businesses.
+To calculate net FDI, subtract repatriation and outward FDI from gross inflows. In each bulletin, the result exceeds the published value by USD 1 million. Rounding can explain this difference. Use the published value.
 
-## The dashboard
+The [historical net series](data/net_fdi.csv) keeps the original study figures in USD billions. For 2025–26, the components imply 7.9 billion, but the table reports 7.7 billion. The gross figure matches the August release. The other figures match the [May release](https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=24215).
 
-A single page that works on any device:
-- **Money coming in:** inflows by financial year since 2000-01, split into new equity and reinvested earnings.
-- **Money going out:** gross inflows against repatriation, outward investment and net FDI.
-- **Where it comes from and where it goes:** top countries and sectors, since 2000 or for 2025-26.
-- **How much can foreign investors own:** a searchable table of the ownership limit and approval route for 37 sectors, and a timeline of changes since 1991.
-- **What employees think:** answers to all 14 survey statements.
+## Test the choice of years
 
-The page reads its numbers from the CSV files in [`data/`](data/) and [`survey/`](survey/), the same files the paper uses.
+Start a local server in the project directory. The page reads [investment data](data/) and [survey counts](survey/) from CSV files. It uses a local copy of [Chart.js](https://www.chartjs.org/).
 
-## The survey
-
-100 employees of multinational companies in India, at associate level and above, rated 14 statements on a five-point scale: eight about FDI's benefits, five about its costs and one on policy. [`survey/analyze.py`](survey/analyze.py) reports the share agreeing with 95% confidence intervals, sign tests adjusted for 14 comparisons, and the smallest share of respondents who must have agreed with a benefit and a cost at once. Results are in [`survey/results.md`](survey/results.md).
-
-![Survey answers](survey/figures/likert.png)
-
-## Data
-
-| File | Contents | Source |
-| --- | --- | --- |
-| `data/fdi_inflows_by_year.csv` | Equity and total FDI inflows, 2000-01 to 2025-26 | DPIIT; 2025-26 from DPIIT data as reported and the Ministry of Finance |
-| `data/net_fdi.csv` | Gross inflows, repatriation, outward FDI and net FDI, 2022-23 to 2025-26 | RBI, as reported by Business Standard |
-| `data/top_countries.csv`, `data/top_sectors.csv` | Top 10 countries and sectors since 2000, and 2025-26 where available | DPIIT |
-| `data/sector_caps.csv` | Ownership limit and approval route by sector, September 2026 | DPIIT consolidated FDI policy and later press notes |
-| `data/policy_timeline.csv` | Changes to ownership limits since 1991 | As above |
-| `survey/survey_counts.csv` | Answer counts for the 14 survey statements | Primary survey |
-
-The full source list is in the paper. The ownership limits are summarised; check the current DPIIT policy before relying on them.
-
-## Running it
-
-```bash
-python -m http.server 8000                 # then open http://localhost:8000
-npm test                                   # checks the data files and headline figures (Node 18+)
-python survey/analyze.py                   # re-run the survey analysis (pandas, matplotlib)
-python research/figures/make_figures.py    # redraw the paper's charts
-cd research && latexmk -pdf fdi-and-changing-dimensions-of-ownership.tex   # rebuild the paper (TeX Live)
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-The site is static HTML, CSS and JavaScript with no build step; [Chart.js](https://www.chartjs.org/) is included in `assets/vendor/`. GitHub Pages publishes it from the `main` branch on every push.
+1. Open the [sensitivity analysis](http://127.0.0.1:8000/#sensitivity).
+2. Select **Growth**.
+3. Set **Annual series** to **Total inflows**.
+4. Check the compound annual growth rate of **13.47%** for 2000–01 through 2025–26.
+5. Set **First fiscal year** to **2001-02**.
+6. Set **Last fiscal year** to **2024-25**.
+7. Compare the new rate of **11.85%** with the first result.
+8. Select **Export CSV**.
 
-## Project layout
+The [annual series](data/fdi_inflows_by_year.csv) has 26 observations and 25 growth intervals. The [calculation](assets/robustness.js) moves each endpoint by up to one year. The range shows how much the growth rate depends on the dates. It cannot predict future growth.
 
+## Measure concentration
+
+Select **Concentration** to compare source countries and sectors. The ten largest groups account for only part of equity inflows from April 2000 through June 2025. The Herfindahl–Hirschman index (HHI) sums the squares of percentage shares.
+
+| Group | Top three | Top ten | Approximate HHI bounds |
+| --- | ---: | ---: | ---: |
+| [Source countries](data/top_countries.csv) | 58.59% | 86.18% | 1,410.07–1,437.59 |
+| [Sectors](data/top_sectors.csv) | 38.31% | 66.98% | 673.68–773.47 |
+
+The lower limit spreads the remaining share across many small groups. The upper limit assumes that no omitted group exceeds the tenth largest group. Both calculations use the printed shares. Blank annual entries indicate missing data.
+
+The index is higher for countries under every permissible split. A single “other” group would reverse the ranking. It would also exceed the size of the tenth largest group in each list.
+
+Mauritius and Singapore account for 48.39% of recorded equity inflows. The source country alone cannot identify the ultimate owner.
+
+## Check ownership rules
+
+The [sector table](data/sector_caps.csv) covers 37 sectors. The [timeline](data/policy_timeline.csv) starts in 1991. Check the effective date and conditions for each rule.
+
+- The [March 2026 announcement](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2237806&lang=1&reg=3) limited the 60-day review to specified manufacturing activities. It required resident Indian majority ownership and control.
+- The [2 May notification](https://egazette.gov.in/WriteReadData/2026/272196.pdf#page=3) changed the treatment of indirect ownership from countries that share a land border with India. The [ministry explains the 10% threshold](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2301992&lang=1&reg=48) for eligible investors. Direct investors from those countries still need approval.
+- The [insurance notification](https://egazette.gov.in/WriteReadData/2026/272206.pdf#page=5) took effect on 2 May 2026. It set a 100% ceiling for insurance companies, subject to regulatory conditions. The Life Insurance Corporation of India has a separate 20% ceiling.
+
+## Interpret the survey
+
+One hundred employees of multinational companies in India rated 14 statements on a five-point scale. Of these employees, 71 agreed that FDI improves competitiveness. Another question found that 75 agreed that FDI displaces local businesses.
+
+At least **46** employees agreed with both statements because 71 + 75 − 100 = 46. At most **71** agreed with both. The [counts](survey/survey_counts.csv) do not identify individual answers across questions.
+
+The [survey results](survey/results.md) give 95% Wilson intervals for agreement. Exact sign tests exclude neutral answers. The Holm adjustment covers all 14 tests. The survey measures employee opinions and cannot establish economic effects.
+
+![Responses to all 14 survey statements](survey/figures/likert.png)
+
+## Reproduce the analysis
+
+Run the tests from the project directory in a second terminal with Node.js 22 and npm.
+
+```sh
+npm test
 ```
-index.html, assets/     the dashboard
-data/                   FDI flows, countries, sectors, ownership limits and policy timeline (CSV)
-survey/                 survey counts, analysis script, results and chart
-research/               the research paper (Springer Nature LaTeX source and PDF) and its charts
-tests/                  tests for the data files
+
+Use Python 3 with pandas and Matplotlib to run the [survey analysis](survey/analyze.py) and redraw the paper figures. These commands replace the generated files.
+
+```sh
+python3 survey/analyze.py
+python3 research/figures/make_figures.py
+```
+
+Build the paper with TeX Live and latexmk.
+
+```sh
+cd research
+latexmk -pdf fdi-and-changing-dimensions-of-ownership.tex
 ```
